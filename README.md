@@ -1,2 +1,68 @@
-# serpapi-alternatives
-SerpApi alternatives (2026): other SERP APIs vs search APIs with their own index (Brave, TinySearch, You.com, Exa, Tavily), with SerpApi's Google parameters mapped from their docs. Author works at TinyFish.
+# SerpApi alternatives (2026)
+
+SerpApi returns search engine results pages (Google, Bing, DuckDuckGo, Baidu and many more) as JSON. Its alternatives fall into two groups. If you need Google's own results page, look at other SERP APIs such as Serper. If what you really need is ranked web results for an app or an AI agent, look at search APIs with their own index or retrieval layer: Brave Search API, TinySearch (TinyFish), You.com, Exa and Tavily. This page maps SerpApi's Google parameters to each one.
+
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 21, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+
+## Which group do you need?
+
+| You need | Look at | Why |
+|---|---|---|
+| Google's exact results page: ads, maps, shopping, answer boxes | [SerpApi](https://serpapi.com/search-api), [Serper](https://serper.dev/) | They return the engine's own page as JSON, section by section |
+| Ranked web results for an app or agent, filters the model can set | [Brave](https://api-dashboard.search.brave.com/app/documentation/web-search/query), [TinySearch](https://docs.tinyfish.ai/tinysearch/api/search), [You.com](https://you.com/docs/api-reference/search/v1-search), [Exa](https://exa.ai/docs/reference/search), [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | Results come from the provider's own index or retrieval, with date, domain and location filters as parameters |
+| Page text for the results, not just snippets | You.com, Exa, Tavily (same call); TinySearch with TinyFetch, Brave LLM Context (second call) | SerpApi returns titles, links and snippets; page extraction is a separate API |
+
+## SerpApi (Google engine) parameters, mapped
+
+| SerpApi | [Brave Search API](https://api-dashboard.search.brave.com/app/documentation/web-search/query) | [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | [You.com](https://you.com/docs/api-reference/search/v1-search) | [Exa](https://exa.ai/docs/reference/search) | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) |
+|---|---|---|---|---|---|
+| `q` | `q` | `query` | `query` | `query` | `query` |
+| `gl` (country) / `location` (city) | `country` | `location` (country code) | `country` | `userLocation` | `country` (with topic general) |
+| `hl` (language) | `search_lang` | `language` | `language` | Not covered on the linked page | Not covered on the linked page |
+| `start` (offset) | `offset` (page index, max 9) | `page` (zero-based, max 10) | `offset` (0 to 9) | Not covered on the linked page | Not covered on the linked page |
+| `tbs` (date and other filters) | `freshness`: pd, pw, pm, py, or a range | `recency_minutes`, or `after_date` / `before_date` | `freshness`: day, week, month, year, or a range | `startPublishedDate` / `endPublishedDate` | `time_range`, or `start_date` / `end_date` |
+| `site:` in `q` | `site:` in `q` | `include_domains` / `exclude_domains` | Operators in `query` | `includeDomains` / `excludeDomains` | `include_domains` / `exclude_domains` |
+| `safe` | `safesearch` | Not covered on the linked page | `safesearch` | `moderation` | Not covered on the linked page |
+| News (Google News engine or `tbm`) | Not covered on the linked page | `domain_type=news` | Web and news results | `category` news | `topic` news |
+| `output` json, html or md | JSON | JSON | JSON | JSON | JSON |
+
+## What SerpApi has that the index APIs don't
+
+SerpApi's Google results include sections such as `organic_results`, `ads`, `local_results`, `knowledge_graph`, `shopping_results` and `related_questions`, and it covers many other engines and sites (Bing, Baidu, Yandex, Amazon, YouTube and more). If your product shows or audits what a specific engine displays, such as SEO rank tracking or ad monitoring, an index API is not a replacement; another SERP API is.
+
+## Moving a SerpApi call
+
+```python
+import os, requests
+
+# Before: SerpApi, Google engine
+# requests.get("https://serpapi.com/search", params={"engine": "google", "q": "EU AI Act guidance",
+#              "gl": "uk", "hl": "en", "tbs": "qdr:w", "api_key": SERPAPI_KEY})
+
+# After: TinySearch
+r = requests.get(
+    "https://api.search.tinyfish.ai",
+    headers={"X-API-Key": os.environ["TINYFISH_API_KEY"]},
+    params={"query": "EU AI Act guidance", "location": "GB", "language": "en",
+            "recency_minutes": 7 * 24 * 60},
+)
+for hit in r.json()["results"]:
+    print(hit["position"], hit["title"], hit["url"])
+```
+
+## Which alternative should you pick?
+
+- You need Google's own page: stay on a SERP API (SerpApi or Serper).
+- You need an independent index with country, language and safe search: Brave.
+- You are feeding an AI agent that picks results before reading, or need news and research-paper modes: TinySearch.
+- You want page text in the same call: You.com, Exa or Tavily.
+
+Run 20 of your real queries through two candidates before you switch; rankings differ by topic and market.
+
+## Related
+
+- Bing Search API alternatives: [KeithZhai/bing-search-api-alternatives](https://github.com/KeithZhai/bing-search-api-alternatives)
+- Google Custom Search JSON API alternatives: [KeithZhai/google-custom-search-api-alternatives](https://github.com/KeithZhai/google-custom-search-api-alternatives)
+- Exa alternatives: [KeithZhai/exa-alternatives](https://github.com/KeithZhai/exa-alternatives)
+
+License: CC BY 4.0. Corrections welcome as issues or pull requests.
