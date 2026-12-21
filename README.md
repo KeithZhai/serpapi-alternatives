@@ -10,7 +10,7 @@ SerpApi returns search engine results pages (Google, Bing, DuckDuckGo, Baidu and
 |---|---|---|
 | Google's exact results page: ads, maps, shopping, answer boxes | [SerpApi](https://serpapi.com/search-api), [Serper](https://serper.dev/) | They return the engine's own page as JSON, section by section |
 | Ranked web results for an app or agent, filters the model can set | [Brave](https://api-dashboard.search.brave.com/app/documentation/web-search/query), [TinySearch](https://docs.tinyfish.ai/tinysearch/api/search), [You.com](https://you.com/docs/api-reference/search/v1-search), [Exa](https://exa.ai/docs/reference/search), [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | Results come from the provider's own index or retrieval, with date, domain and location filters as parameters |
-| Page text for the results, not just snippets | You.com, Exa, Tavily (same call); TinySearch with TinyFetch, Brave LLM Context (second call) | SerpApi returns titles, links and snippets; page extraction is a separate API |
+| Page text for the results, not just snippets | You.com, Exa, Tavily, TinySearch with its optional `fetch` parameter (same call); Brave LLM Context (second call) | SerpApi returns titles, links and snippets; page extraction is a separate API |
 
 ## SerpApi (Google engine) parameters, mapped
 
