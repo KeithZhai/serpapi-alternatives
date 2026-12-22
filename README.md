@@ -2,7 +2,7 @@
 
 SerpApi returns search engine results pages (Google, Bing, DuckDuckGo, Baidu and many more) as JSON. Its alternatives fall into two groups. If you need Google's own results page, look at other SERP APIs such as Serper. If what you really need is ranked web results for an app or an AI agent, look at search APIs with their own index or retrieval layer: Brave Search API, TinySearch (TinyFish), You.com, Exa and Tavily. This page maps SerpApi's Google parameters to each one.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 21, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Which group do you need?
 
@@ -25,6 +25,19 @@ SerpApi returns search engine results pages (Google, Bing, DuckDuckGo, Baidu and
 | `safe` | `safesearch` | Not covered on the linked page | `safesearch` | `moderation` | Not covered on the linked page |
 | News (Google News engine or `tbm`) | Not covered on the linked page | `domain_type=news` | Web and news results | `category` news | `topic` news |
 | `output` json, html or md | JSON | JSON | JSON | JSON | JSON |
+
+## Response fields, mapped
+
+| SerpApi (`organic_results[]`) | Brave (`web.results[]`) | TinySearch (`results[]`) | Exa (`results[]`) | Tavily (`results[]`) |
+|---|---|---|---|---|
+| `title` | `title` | `title` | `title` | `title` |
+| `link` | `url` | `url` | `url` | `url` |
+| `snippet` | `description` | `snippet` | `highlights` or `summary` (when requested) | `content` |
+| `position` | (array index) | `position` | (array index) | `score` (relevance) |
+| `displayed_link` / `source` | (derive from `url`) | `site_name` | (derive from `url`) | (derive from `url`) |
+| `date` | see Brave's response reference | `date` (some results) | `publishedDate` | `published_date` (when requested) |
+
+Sources: [SerpApi organic results](https://serpapi.com/organic-results), [Brave responses](https://api-dashboard.search.brave.com/app/documentation/web-search/responses), [TinySearch reference](https://docs.tinyfish.ai/tinysearch/api/search), [Exa search reference](https://exa.ai/docs/reference/search), [Tavily search reference](https://docs.tavily.com/documentation/api-reference/endpoint/search).
 
 ## What SerpApi has that the index APIs don't
 
@@ -58,6 +71,16 @@ for hit in r.json()["results"]:
 - You want page text in the same call: You.com, Exa or Tavily.
 
 Run 20 of your real queries through two candidates before you switch; rankings differ by topic and market.
+
+## FAQ
+
+**Is there a drop-in replacement for SerpApi's Google results?** Another SERP API (such as Serper) returns Google's page as JSON. The index APIs above return their own ranking, so results will differ from Google's even for the same query.
+
+**Can I keep `site:` and other Google operators?** Brave and You.com accept operators in the query. TinySearch, Exa and Tavily use domain parameters instead (see the parameter table).
+
+**Which alternatives return page text?** You.com, Exa and Tavily in the search call; TinySearch with its optional `fetch` parameter, off by default ([OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)); Brave through its LLM Context endpoint.
+
+**Do I lose ads, maps and shopping results?** Yes, with an index API. Those sections exist only in SERP APIs.
 
 ## Related
 
