@@ -2,7 +2,7 @@
 
 SerpApi returns search engine results pages (Google, Bing, DuckDuckGo, Baidu and many more) as JSON. Its alternatives fall into two groups. If you need Google's own results page, look at other SERP APIs such as Serper. If what you really need is ranked web results for an app or an AI agent, look at search APIs with their own index or retrieval layer: Brave Search API, TinySearch (TinyFish), You.com, Exa and Tavily. This page maps SerpApi's Google parameters to each one.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch, a web search API built for agents (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Which group do you need?
 
