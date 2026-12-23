@@ -23,7 +23,7 @@ SerpApi returns search engine results pages (Google, Bing, DuckDuckGo, Baidu and
 | `tbs` (date and other filters) | `freshness`: pd, pw, pm, py, or a range | `recency_minutes`, or `after_date` / `before_date` | `freshness`: day, week, month, year, or a range | `startPublishedDate` / `endPublishedDate` | `time_range`, or `start_date` / `end_date` |
 | `site:` in `q` | `site:` in `q` | `include_domains` / `exclude_domains` | Operators in `query` | `includeDomains` / `excludeDomains` | `include_domains` / `exclude_domains` |
 | `safe` | `safesearch` | Not covered on the linked page | `safesearch` | `moderation` | Not covered on the linked page |
-| News (Google News engine or `tbm`) | Not covered on the linked page | `domain_type=news` | Web and news results | `category` news | `topic` news |
+| News (Google News engine or `tbm`) | Not covered on the linked page | `domain_type=news` | Web and news results | `category` news (marked legacy) | `topic` news |
 | `output` json, html or md | JSON | JSON | JSON | JSON | JSON |
 
 ## Response fields, mapped
