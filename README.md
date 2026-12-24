@@ -78,7 +78,7 @@ Run 20 of your real queries through two candidates before you switch; rankings d
 
 **Can I keep `site:` and other Google operators?** Brave and You.com accept operators in the query. TinySearch, Exa and Tavily use domain parameters instead (see the parameter table).
 
-**Which alternatives return page text?** You.com, Exa and Tavily in the search call; TinySearch with its optional `fetch` parameter, off by default ([OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)); Brave through its LLM Context endpoint.
+**Which alternatives return page text?** You.com, Exa and Tavily in the search call; TinySearch with its optional `fetch` parameter, off by default ([docs](https://docs.tinyfish.ai/tinysearch/how-to/search-with-content)); Brave through its LLM Context endpoint.
 
 **Do I lose ads, maps and shopping results?** Yes, with an index API. Those sections exist only in SERP APIs.
 
